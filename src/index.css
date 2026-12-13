@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+
+/*
+ * Midnight black, white, lime (60/30/10).
+ * accent = lime used as text; fill = lime used behind dark text.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --surface2: #202023;
+  --line: #2a2a2e;
+  --ink: #ffffff;
+  --muted: #9d9da5;
+  --accent: #c6f432;
+  --fill: #c6f432;
+  --on-accent: #0b0b0c;
+  --danger: #ff7a7a;
+  --ok: #4ade80;
+  --warn: #ffab40;
+  --glow: rgb(198 244 50 / 0.3);
+  /* How much of a category colour is kept, and the icon colour on top of it. */
+  --cat-mix: 100%;
+  --cat-on: #0b0b0c;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f6f4;
+  --surface2: #ebebe8;
+  --line: #deded9;
+  --ink: #0b0b0c;
+  --muted: #57575e;
+  --accent: #466100;
+  --fill: #c6f432;
+  --on-accent: #0b0b0c;
+  --danger: #b3261e;
+  --ok: #15803d;
+  --warn: #a64b00;
+  --glow: rgb(198 244 50 / 0.55);
+  --cat-mix: 92%;
+  --cat-on: #ffffff;
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-fill: var(--fill);
+  --font-display: 'Instrument Serif', Georgia, serif;
+}
+
+html { background: var(--bg); color: var(--ink); }
+/* iPhone draws the clock in white over a Home Screen app, so the white theme needs a dark strip there. */
+:root[data-theme='light'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  z-index: 70;
+  background: #0b0b0c;
+}
+/* A soft lime light from the top of the screen. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(90% 38% at 50% -6%, var(--glow), transparent 70%);
+}
+body {
+  font-family: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button, [role='button'] { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 16px stops iOS zooming into focused fields */
+input, select, textarea { font-size: 16px; }
+
+/* Tiny spaced-out label with a lime dot. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 10.5px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before { content: ''; width: 5px; height: 5px; border-radius: 99px; background: var(--fill); }
+
+/* Balance card: light streaks rising from the bottom edge. */
+.hero-glow {
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(70% 75% at 50% 112%, var(--glow), transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 7px, rgb(198 244 50 / 0.035) 7px 11px),
+    var(--surface);
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--surface2);
+  color: var(--ink);
+  padding: 0 12px;
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-sheet { animation: sheet-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-fade { animation: fade-in 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

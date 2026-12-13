@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.env*
+
+# private reference material
+reference/
+moneymanager.zip
+*.tsbuildinfo
+*.mp4
+*.mov
+
+# Real exports of your own data
+*.xlsx
+*.xls
+*.csv
+moneymanager-backup*.json
